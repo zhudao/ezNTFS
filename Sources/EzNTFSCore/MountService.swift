@@ -59,9 +59,15 @@ public struct MountRequest: Codable, Sendable {
 
 @objc public protocol EzNTFSMountService {
     func check(reply: @escaping @Sendable (String?) -> Void)
+    /// Optional so an app update can still query an older installed service.
+    @objc optional func access(reply: @escaping @Sendable (String?) -> Void)
     func status(request: Data, reply: @escaping @Sendable (String?, Int64) -> Void)
     func eject(request: Data, reply: @escaping @Sendable (String?) -> Void)
     func mount(request: Data, reply: @escaping @Sendable (String?) -> Void)
+    /// Optional so an updated app can still talk to an older installed service.
+    @objc optional func verifyAndRecover(request: Data, reply: @escaping @Sendable (String?) -> Void)
+    /// Optional; stops an in-flight verification before it archives or remounts.
+    @objc optional func cancelRecovery(reply: @escaping @Sendable (String?) -> Void)
 }
 
 public enum MountServiceClient {
@@ -70,6 +76,21 @@ public enum MountServiceClient {
             try call(timeout: 4) { proxy, reply in proxy.check(reply: reply) }
         } else {
             try callLegacy()
+        }
+    }
+
+    /// Asks the mount service whether it can open a TCC-protected path. Only the service's own grant counts.
+    public static func fullDiskAccess() -> FullDiskAccessStatus {
+        do {
+            let reply: String?
+            if #available(macOS 13.0, *), MountServiceConfiguration.usesFoundationTransport {
+                reply = try callAccess(timeout: 2)
+            } else {
+                reply = try legacyAccessReply(timeout: 2)
+            }
+            return FullDiskAccessProbe.classify(reply)
+        } catch {
+            return .unavailable(error.localizedDescription)
         }
     }
 
@@ -119,6 +140,38 @@ public enum MountServiceClient {
         }
     }
 
+    /// Runs the service-side read-only verification and read-write restoration
+    /// for a volume with an armed recovery record. No terminal or technician
+    /// action is required; on any failure the record and read-only mount stay.
+    public static func verifyAndRecover(_ volume: ExternalVolume, transferSize: TransferSize = .large) throws {
+        let request = try JSONEncoder().encode(MountRequest(volume, transferSize: transferSize))
+        if #available(macOS 13.0, *), MountServiceConfiguration.usesFoundationTransport {
+            try call(timeout: 180) { proxy, reply in
+                guard let verify = proxy.verifyAndRecover else {
+                    reply("挂载服务版本过旧，请重新安装本版本后再核验。")
+                    return
+                }
+                verify(request, reply)
+            }
+        } else {
+            try callLegacy(request: request, operation: "verifyAndRecover", timeout: 180)
+        }
+    }
+
+    /// Asks the service to stop an in-flight verification. The caller still
+    /// waits for the original request's reply; the service keeps the protection
+    /// record and read-only mount if it had not archived them yet.
+    public static func cancelVerifyAndRecover() throws {
+        if #available(macOS 13.0, *), MountServiceConfiguration.usesFoundationTransport {
+            try call(timeout: 4) { proxy, reply in
+                guard let cancel = proxy.cancelRecovery else { reply(nil); return }
+                cancel(reply)
+            }
+        } else {
+            try callLegacy(request: Data([0]), operation: "cancelRecovery", timeout: 4)
+        }
+    }
+
     // The service uses its records and the targeted IOKit and Disk Arbitration description.
     public static func status(_ volume: ExternalVolume) throws {
         _ = try batchBytes(for: volume, matchingMount: false)
@@ -135,9 +188,7 @@ public enum MountServiceClient {
         }
     }
 
-    @discardableResult
-    private static func callLegacy(request: Data? = nil, operation: String = "mount",
-                                   timeout: TimeInterval = 60) throws -> Int64 {
+    private static func openLegacyConnection() throws -> xpc_connection_t {
         let identity = try MountServiceConfiguration.Identity.load()
         try SystemDriver.verifyCode(at: SystemDriver.serviceExecutable, requirement: identity.serviceRequirement)
         let connection = xpc_connection_create_mach_service(MountServiceConfiguration.name, nil,
@@ -145,12 +196,31 @@ public enum MountServiceClient {
         try LegacyMountIPC.requirePeer(connection, identity.serviceRequirement)
         xpc_connection_set_event_handler(connection) { _ in }
         xpc_connection_resume(connection)
+        return connection
+    }
+
+    @discardableResult
+    private static func callLegacy(request: Data? = nil, operation: String = "mount",
+                                   timeout: TimeInterval = 60) throws -> Int64 {
+        let connection = try openLegacyConnection()
         defer { xpc_connection_cancel(connection) }
 
         // The first round trip verifies the daemon before sending disk identifiers.
         _ = try sendLegacy(on: connection, operation: "check", request: nil, timeout: 4)
         guard let request else { return 0 }
         return try sendLegacy(on: connection, operation: operation, request: request, timeout: timeout)
+    }
+
+    private static func legacyAccessReply(timeout: TimeInterval) throws -> String? {
+        let connection = try openLegacyConnection()
+        defer { xpc_connection_cancel(connection) }
+        _ = try sendLegacy(on: connection, operation: "check", request: nil, timeout: 4)
+        do {
+            _ = try sendLegacy(on: connection, operation: "access", request: nil, timeout: timeout)
+            return nil
+        } catch let error as EZError {
+            return error.message
+        }
     }
 
     private static func sendLegacy(on connection: xpc_connection_t, operation: String, request: Data?,
@@ -212,6 +282,27 @@ public enum MountServiceClient {
         return try state.wait(timeout: timeout)
     }
 
+    @available(macOS 13.0, *)
+    private static func callAccess(timeout: TimeInterval) throws -> String? {
+        let identity = try MountServiceConfiguration.Identity.load()
+        try SystemDriver.verifyCode(at: SystemDriver.serviceExecutable, requirement: identity.serviceRequirement)
+        let connection = NSXPCConnection(machServiceName: MountServiceConfiguration.name, options: .privileged)
+        connection.setCodeSigningRequirement(identity.serviceRequirement)
+        connection.remoteObjectInterface = NSXPCInterface(with: EzNTFSMountService.self)
+        let state = Reply()
+        connection.interruptionHandler = { state.finish("挂载服务连接中断，请稍后重新检查。") }
+        connection.invalidationHandler = { state.finish("无法连接挂载服务。请检查后台服务是否允许，或重新安装本版本。") }
+        connection.resume()
+        defer { connection.invalidate() }
+
+        guard let proxy = connection.remoteObjectProxyWithErrorHandler({ _ in
+            state.finish("挂载服务不支持访问权限检测。请重新安装 ezNTFS 以更新挂载服务。")
+        }) as? EzNTFSMountService else { throw EZError("挂载服务接口不可用。") }
+
+        proxy.access?(reply: { reply in state.finish(reply) })
+        return try state.waitMessage(timeout: timeout)
+    }
+
     final class Reply: @unchecked Sendable {
         private let semaphore = DispatchSemaphore(value: 0)
         private let lock = NSLock()
@@ -228,6 +319,14 @@ public enum MountServiceClient {
                 if let message { throw EZError(message) }
                 return batchBytes
             }
+        }
+
+        /// Returns the raw reply message, where nil means success.
+        func waitMessage(timeout: TimeInterval) throws -> String? {
+            guard semaphore.wait(timeout: .now() + timeout) == .success else {
+                throw EZError("挂载服务响应超时。请稍后重新检查。")
+            }
+            return lock.withLock { message }
         }
 
         func finish(_ error: String?) {

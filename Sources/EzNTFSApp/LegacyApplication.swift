@@ -222,7 +222,7 @@ final class LegacyApplication: Lifecycle, NSMenuDelegate, NSToolbarDelegate {
         model.openDependencyHealth()
     }
 
-    @objc private func showAbout() { showAboutPanel(language: language) }
+    @objc private func showAbout() { showAboutPanel(model: model) }
 
     @objc private func selectLanguage(_ sender: NSMenuItem) {
         guard let raw = sender.representedObject as? String, let language = AppLanguage(rawValue: raw) else { return }
