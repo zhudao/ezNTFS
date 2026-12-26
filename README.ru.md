@@ -2,6 +2,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Français](README.fr.md) · Русский · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+<p align="center"><img src="docs/promotion/ezntfs-overview-ru.webp" width="790" alt="ezNTFS — Запись на NTFS на вашем Mac. Монтируйте диски, проверяйте копии и безопасно извлекайте."></p>
+
 NTFS на Mac только для чтения? С ezNTFS можно записывать файлы в Finder без форматирования. Бесплатно, с открытым кодом.
 
 Для часто используемых дисков можно настроить автомонтирование. ezNTFS использует NTFS-3G и macFUSE.
@@ -10,20 +12,20 @@ NTFS на Mac только для чтения? С ezNTFS можно запис�
 
 Чтобы перенести несколько больших видео, подключите диск NTFS для чтения и записи и выберите «Копировать и проверить». После записи и сброса данных на диск ezNTFS считывает каждую копию и сверяет её SHA-256 с оригиналом. Копии появятся в новой папке, только когда все файлы пройдут проверку.
 
-## Скачать стабильную версию 0.5.12
+## Скачать стабильную версию 0.5.13
 
 | Mac | Минимальная версия системы | Установщик |
 | --- | --- | --- |
-| Mac с чипом Apple | macOS 14 | [ZIP для Mac с чипом Apple](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.12/ezNTFS-0.5.12-Mac-AppleSilicon-Setup.zip) |
-| Mac с Intel | macOS 12.7 Monterey | [ZIP для Mac с Intel](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.12/ezNTFS-0.5.12-Mac-Intel-Monterey-Setup.zip) |
+| Mac с чипом Apple | macOS 14 | [ZIP для Mac с чипом Apple](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.13/ezNTFS-0.5.13-Mac-AppleSilicon-Setup.zip) |
+| Mac с Intel | macOS 12.7 Monterey | [ZIP для Mac с Intel](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.13/ezNTFS-0.5.13-Mac-Intel-Monterey-Setup.zip) |
 
-[Примечания к выпуску и контрольные суммы](https://github.com/ixiehao/ezNTFS/releases/tag/v0.5.12) · [Официальный сайт ezNTFS](https://ixiehao.github.io/ezNTFS/ru/)
+[Примечания к выпуску и контрольные суммы](https://github.com/ixiehao/ezNTFS/releases/tag/v0.5.13) · [Официальный сайт ezNTFS](https://ixiehao.github.io/ezNTFS/ru/)
 
 <img src="website/assets/ezntfs-ru.webp" width="660" alt="Окно ezNTFS с тремя демонстрационными дисками NTFS, состояниями монтирования и кнопками копирования и извлечения">
 
 ## Языки интерфейса
 
-Версия 0.5.12 для Mac с чипом Apple и Mac с Intel доступна на английском, упрощённом и традиционном китайском, французском, русском, испанском, японском и корейском. По умолчанию используется язык системы. Его можно изменить в меню **Язык**.
+Версия 0.5.13 для Mac с чипом Apple и Mac с Intel доступна на английском, упрощённом и традиционном китайском, французском, русском, испанском, японском и корейском. По умолчанию используется язык системы. Его можно изменить в меню **Язык**.
 
 ## Установка
 

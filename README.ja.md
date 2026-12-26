@@ -2,6 +2,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · 日本語 · [한국어](README.ko.md)
 
+<p align="center"><img src="docs/promotion/ezntfs-overview-ja.webp" width="790" alt="ezNTFS — Mac で NTFS に 書き込もう。 ドライブのマウント、コピーの検証、安全な取り外し。"></p>
+
 Windows で使っていた NTFS ドライブは、Mac でファイルを開けても書き込めないことがあります。無料のオープンソースアプリ ezNTFS なら、再フォーマットせずに Finder で読み書きできます。
 
 よく使うドライブは個別に自動マウントできます。NTFS の読み書きには NTFS-3G と macFUSE を使っています。
@@ -10,20 +12,20 @@ Windows で使っていた NTFS ドライブは、Mac でファイルを開け�
 
 大容量の動画をまとめて移すときは、NTFS ドライブを読み書き可能な状態でマウントし、「コピーして検証」を選びます。ezNTFS は書き込みをディスクに反映したあと、コピーを一つずつ読み戻し、元ファイルと SHA-256 を照合します。すべてのファイルが検証を通過すると、コピーが新しいフォルダにまとめられます。
 
-## 正式版 0.5.12 をダウンロード
+## 正式版 0.5.13 をダウンロード
 
 | Mac | 対応 OS | インストーラ |
 | --- | --- | --- |
-| Apple シリコン | macOS 14 以降 | [Apple シリコン版をダウンロード](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.12/ezNTFS-0.5.12-Mac-AppleSilicon-Setup.zip) |
-| Intel Mac | macOS 12.7 Monterey 以降 | [Intel 正式版をダウンロード](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.12/ezNTFS-0.5.12-Mac-Intel-Monterey-Setup.zip) |
+| Apple シリコン | macOS 14 以降 | [Apple シリコン版をダウンロード](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.13/ezNTFS-0.5.13-Mac-AppleSilicon-Setup.zip) |
+| Intel Mac | macOS 12.7 Monterey 以降 | [Intel 正式版をダウンロード](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.13/ezNTFS-0.5.13-Mac-Intel-Monterey-Setup.zip) |
 
-[リリースノートとチェックサム](https://github.com/ixiehao/ezNTFS/releases/tag/v0.5.12) · [ezNTFS 公式サイト](https://ixiehao.github.io/ezNTFS/ja/)
+[リリースノートとチェックサム](https://github.com/ixiehao/ezNTFS/releases/tag/v0.5.13) · [ezNTFS 公式サイト](https://ixiehao.github.io/ezNTFS/ja/)
 
 <img src="website/assets/ezntfs-ja.webp" width="660" alt="3 台の外付け NTFS ディスクとマウント状態、自動マウント、コピー、取り出しを表示する ezNTFS のウインドウ">
 
 ## アプリの対応言語
 
-0.5.12 の Apple シリコン版と Intel 版は、英語、簡体字中国語、繁体字中国語、フランス語、ロシア語、スペイン語、日本語、韓国語に対応しています。既定ではシステムの言語を使い、**言語** メニューで変更できます。
+0.5.13 の Apple シリコン版と Intel 版は、英語、簡体字中国語、繁体字中国語、フランス語、ロシア語、スペイン語、日本語、韓国語に対応しています。既定ではシステムの言語を使い、**言語** メニューで変更できます。
 
 ## インストール
 

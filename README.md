@@ -2,6 +2,8 @@
 
 English · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+<p align="center"><img src="docs/promotion/ezntfs-overview-en.webp" width="790" alt="ezNTFS — Write to NTFS on Mac, verify copies and safely eject external drives."></p>
+
 Can read your NTFS drive on Mac but can’t write to it? ezNTFS adds read and write access in Finder without reformatting. Free and open source.
 
 Turn on auto-mount for the drives you use regularly. ezNTFS uses NTFS-3G and macFUSE.
@@ -10,20 +12,20 @@ Turn on auto-mount for the drives you use regularly. ezNTFS uses NTFS-3G and mac
 
 Copying a batch of large videos to an NTFS drive? Mount it read-write and choose Copy & Verify. ezNTFS flushes the writes, reads back each copy, and compares its SHA-256 with the original. The copies appear in a new folder only after every file passes.
 
-## Download 0.5.12 (stable)
+## Download 0.5.13 (stable)
 
 | Mac | Minimum system | Installer |
 | --- | --- | --- |
-| Apple silicon | macOS 14 or later | [Apple silicon Setup ZIP](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.12/ezNTFS-0.5.12-Mac-AppleSilicon-Setup.zip) |
-| Intel Mac | macOS 12.7 Monterey or later | [Intel Setup ZIP](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.12/ezNTFS-0.5.12-Mac-Intel-Monterey-Setup.zip) |
+| Apple silicon | macOS 14 or later | [Apple silicon Setup ZIP](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.13/ezNTFS-0.5.13-Mac-AppleSilicon-Setup.zip) |
+| Intel Mac | macOS 12.7 Monterey or later | [Intel Setup ZIP](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.13/ezNTFS-0.5.13-Mac-Intel-Monterey-Setup.zip) |
 
-[Release notes and checksums](https://github.com/ixiehao/ezNTFS/releases/tag/v0.5.12) · [ezNTFS official website](https://ixiehao.github.io/ezNTFS/)
+[Release notes and checksums](https://github.com/ixiehao/ezNTFS/releases/tag/v0.5.13) · [ezNTFS official website](https://ixiehao.github.io/ezNTFS/)
 
 <img src="website/assets/ezntfs-en.webp" width="660" alt="ezNTFS window showing three external NTFS disks, individual mount states, and controls for auto mount, copying, and ejection">
 
 ## Languages
 
-The v0.5.12 download includes English, Simplified Chinese, Traditional Chinese, French, Russian, Spanish, Japanese, and Korean on both Apple silicon and Intel. The app follows your system language by default. You can change it from the **Language** menu.
+The v0.5.13 download includes English, Simplified Chinese, Traditional Chinese, French, Russian, Spanish, Japanese, and Korean on both Apple silicon and Intel. The app follows your system language by default. You can change it from the **Language** menu.
 
 ## Install
 

@@ -2,6 +2,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · Français · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+<p align="center"><img src="docs/promotion/ezntfs-overview-fr.webp" width="790" alt="ezNTFS — Écrivez sur NTFS avec votre Mac. Montez vos disques, vérifiez les copies, puis éjectez-les."></p>
+
 Votre Mac peut lire un disque NTFS, mais pas y écrire ? Avec ezNTFS, écrivez dans le Finder sans reformater le disque. Gratuit et open source.
 
 Activez le montage automatique pour les disques que vous utilisez régulièrement. ezNTFS utilise NTFS-3G et macFUSE.
@@ -10,20 +12,20 @@ Activez le montage automatique pour les disques que vous utilisez régulièremen
 
 Pour transférer plusieurs vidéos volumineuses, montez le disque NTFS en lecture-écriture et choisissez « Copier et vérifier ». Une fois l’écriture synchronisée, ezNTFS relit chaque copie et compare son empreinte SHA-256 à celle de l’original. Les copies apparaissent dans un nouveau dossier une fois tous les fichiers vérifiés.
 
-## Télécharger la version stable 0.5.12
+## Télécharger la version stable 0.5.13
 
 | Mac | Système minimum | Installation |
 | --- | --- | --- |
-| Mac avec puce Apple | macOS 14 | [ZIP pour Mac avec puce Apple](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.12/ezNTFS-0.5.12-Mac-AppleSilicon-Setup.zip) |
-| Mac Intel | macOS 12.7 Monterey | [ZIP pour Mac Intel](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.12/ezNTFS-0.5.12-Mac-Intel-Monterey-Setup.zip) |
+| Mac avec puce Apple | macOS 14 | [ZIP pour Mac avec puce Apple](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.13/ezNTFS-0.5.13-Mac-AppleSilicon-Setup.zip) |
+| Mac Intel | macOS 12.7 Monterey | [ZIP pour Mac Intel](https://github.com/ixiehao/ezNTFS/releases/download/v0.5.13/ezNTFS-0.5.13-Mac-Intel-Monterey-Setup.zip) |
 
-[Notes de version et sommes de contrôle](https://github.com/ixiehao/ezNTFS/releases/tag/v0.5.12) · [Site officiel d’ezNTFS](https://ixiehao.github.io/ezNTFS/fr/)
+[Notes de version et sommes de contrôle](https://github.com/ixiehao/ezNTFS/releases/tag/v0.5.13) · [Site officiel d’ezNTFS](https://ixiehao.github.io/ezNTFS/fr/)
 
 <img src="website/assets/ezntfs-fr.webp" width="660" alt="Fenêtre d’ezNTFS montrant trois disques NTFS de démonstration et leurs états de montage, avec les commandes de montage automatique, de copie et d’éjection">
 
 ## Langues de l’application
 
-La version 0.5.12 pour Mac avec puce Apple et Mac Intel est disponible en anglais, chinois simplifié, chinois traditionnel, français, russe, espagnol, japonais et coréen. L’application suit la langue du système par défaut. Le menu **Langue** permet de la changer.
+La version 0.5.13 pour Mac avec puce Apple et Mac Intel est disponible en anglais, chinois simplifié, chinois traditionnel, français, russe, espagnol, japonais et coréen. L’application suit la langue du système par défaut. Le menu **Langue** permet de la changer.
 
 ## Installer
 
